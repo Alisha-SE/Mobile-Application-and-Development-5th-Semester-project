@@ -31,7 +31,7 @@ function MainNavigation() {
   if (authLoading) return <View style={{flex:1,justifyContent:'center'}}><ActivityIndicator color={colors.primary} size="large"/></View>;
   return <NavigationContainer><StatusBar style="dark"/>
     <Stack.Navigator screenOptions={screenOptions}>
-      {user ? <> //Registers application screens
+      {user ? <> 
         <Stack.Screen name="Home" component={HomeScreen} options={{headerShown:false}}/> 
         <Stack.Screen name="Donor" component={DonorScreen}/>
         <Stack.Screen name="Seeker" component={SeekerScreen}/>
@@ -49,7 +49,7 @@ function MainNavigation() {
         <Stack.Screen name="Login" component={LoginScreen} options={{title:'Log In'}}/>
         <Stack.Screen name="Signup" component={SignupScreen} options={{title:'Sign Up'}}/>
       </>}
-    </Stack.Navigator>
+    </Stack.Navigator> 
     {!!dataError && <View style={{backgroundColor:colors.soft,padding:6}}><Text style={{color:colors.primaryDark,fontSize:11,textAlign:'center'}}>{dataError}</Text></View>}
   </NavigationContainer>;
 }

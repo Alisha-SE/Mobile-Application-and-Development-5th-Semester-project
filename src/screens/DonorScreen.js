@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import Field from '../components/Field';
 import GroupPicker from '../components/GroupPicker';
 import PrimaryButton from '../components/PrimaryButton';
@@ -22,8 +22,8 @@ function validateDonor(values) {
   return errors;
 }
 
-export default function DonorScreen() {
-  const { donors, addDonor } = useContext(BloodContext);
+export default function DonorScreen({ navigation }) {
+    const { donors, addDonor } = useContext(BloodContext);
   const { values, errors, setField, handleSubmit } = useForm(
     { name: '', age: '', group: '', phone: '', city: '' },
     validateDonor
@@ -80,14 +80,29 @@ export default function DonorScreen() {
             <Text style={globalStyles.title}>Registered Donors</Text>
           </View>
         }
-        renderItem={({ item }) => (
-          <View style={globalStyles.card}>
-            <Text style={styles.name}>{item.name}</Text>
-            <Text style={globalStyles.body}>Blood group: {item.group}</Text>
-            <Text style={globalStyles.body}>City: {item.city}</Text>
-            <Text style={styles.availability}>Availability: {isDonorAvailable(item) ? 'Available' : 'Unavailable'}</Text>
-          </View>
-        )}
+       renderItem={({ item }) => (
+  <TouchableOpacity
+    style={globalStyles.card}
+    onPress={() =>
+      navigation.navigate('DonorDetail', { donor: item })
+    }
+    accessibilityRole="button"
+  >
+    <Text style={styles.name}>{item.name}</Text>
+
+    <Text style={globalStyles.body}>
+      Blood group: {item.group}
+    </Text>
+
+    <Text style={globalStyles.body}>
+      City: {item.city}
+    </Text>
+
+    <Text style={styles.availability}>
+      Availability: {isDonorAvailable(item) ? 'Available' : 'Unavailable'}
+    </Text>
+  </TouchableOpacity>
+)}
       />
     </View>
   );
