@@ -36,6 +36,14 @@ The application provides donor registration, advanced donor search, emergency bl
 - Firebase Authentication & Cloud Firestore (`firebase`)
 - AsyncStorage (`@react-native-async-storage/async-storage`)
 
+## Application Screens
+
+- **Authentication:** `LoginScreen`, `SignupScreen`, `SetupRequiredScreen`
+- **Dashboard & Profile:** `HomeScreen`, `ProfileScreen`, `AvailabilityScreen`
+- **Donor & Seeker Workflows:** `DonorScreen`, `SeekerScreen`, `DonorDetailScreen`
+- **Blood Requests:** `RequestScreen`, `MyRequestsScreen`
+- **Directories & Support:** `HospitalScreen`, `BloodBankScreen`, `CityLookupScreen`, `FAQScreen`, `SocialScreen`
+
 ## How to Run Locally
 
 1. **Clone the repository:**
