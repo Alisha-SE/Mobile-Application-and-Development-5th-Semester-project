@@ -1,6 +1,9 @@
 
 # Blood Donation App
 
+**Course:** Mobile Application and Development (MAD) — 5th Semester Project  
+**University:** Riphah International University
+
 ## Short Description
 
 The Blood Donation App is a mobile application developed using React Native and Expo. It connects blood donors with blood seekers and helps users find potential blood donors during emergencies.
